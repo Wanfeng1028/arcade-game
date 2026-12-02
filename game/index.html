@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Harvest — a make.fun arcade game</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #05030f;
+    overflow: hidden;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    display: block;
+    background: #05030f;
+    image-rendering: auto;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<script>
+  // Fit the 1280x720 playfield to the window, letterboxed, no scaling blur
+  // beyond what the browser's own canvas scaling does.
+  (function fit() {
+    var canvas = document.getElementById('game');
+    function resize() {
+      var scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      canvas.style.width = Math.floor(1280 * scale) + 'px';
+      canvas.style.height = Math.floor(720 * scale) + 'px';
+    }
+    window.addEventListener('resize', resize);
+    resize();
+  })();
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
